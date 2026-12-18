@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>PitchSide – Live Cricket Scores</title>
+  <meta name="claude:search"
+    content="Live cricket score website in the style of CREX or Cricbuzz. Shows live, upcoming and finished matches with scores, auto-refresh and a match detail view. Works with the CricketData.org API using your own key, or demo data.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Pitch<span>Side</span></h1>
+      <div><button class="btn" id="cfg">API</button> <button class="btn" id="refresh">Refresh</button></div>
+    </header>
+    <div class="status" id="status">Loading…</div>
+    <div id="settings" class="panel" hidden>
+      <strong>Connect live data</strong>
+      <p style="color:var(--mute);margin:4px 0">Get a free key at cricketdata.org, paste it below, then refresh. Without
+        a key the page shows demo matches.</p>
+      <input id="key" placeholder="CricketData.org API key" autocomplete="off">
+      <button class="btn" id="save">Save key</button>
+    </div>
+    <div id="err" class="err" hidden></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="live" aria-selected="true">Live</button>
+      <button class="tab" role="tab" data-t="upcoming" aria-selected="false">Upcoming</button>
+      <button class="tab" role="tab" data-t="results" aria-selected="false">Results</button>
+    </div>
+    <div id="list"></div>
+    <div id="detail" hidden></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });</script>
+</body>
+
+</html>
